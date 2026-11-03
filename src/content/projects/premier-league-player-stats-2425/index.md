@@ -6,7 +6,7 @@ description: 本报告基于英超 24/25 赛季完整的球员数据，采用特
 category: code
 tags: ["Python", "Machine Learning", "Neo4j", "Next.js", "Docker"]
 links:
-
+  demo: https://int-gunbot.github.io/portfolio/projects/premier-league-player-stats-2425/dashboard.html
   repo: https://github.com/INT-Gunbot/premier-league-player-stats-2425
 featured: true
 date: 2026-09-06
