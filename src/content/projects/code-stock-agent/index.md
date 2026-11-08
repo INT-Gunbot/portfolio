@@ -7,6 +7,8 @@ category: code
 tags: ["Python", "DuckDB", "LLM Agent", "BM25 RAG", "Canvas", "量化研究"]
 featured: true
 date: 2026-11-03
+links:
+  repo: https://github.com/INT-Gunbot/stock-agent
 ---
 
 ### 项目简介
