@@ -1,0 +1,334 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="pet-shell" data-pet-base={base} aria-label="EX-PAL 帕尔互动体验">
+  <div class="pet-card">
+    <div class="pet-head">
+      <div>
+        <span class="pet-badge">互动体验</span>
+        <h3 class="pet-title">和帕尔打个招呼</h3>
+        <p class="pet-sub">这是 EX-PAL 的真实动作帧。点它，或选一个动作。</p>
+      </div>
+      <span class="pet-live"><i></i> LIVE</span>
+    </div>
+
+    <div class="pet-stage">
+      <div class="pet-bubble" data-bubble role="status" aria-live="polite"></div>
+      <div class="pet-floor" aria-hidden="true"></div>
+      <img class="pet-sprite" data-sprite alt="帕尔桌宠" draggable="false" />
+      <span class="pet-hint" data-hint>👆 点我一下</span>
+    </div>
+
+    <div class="pet-actions" role="group" aria-label="选择帕尔的动作">
+      <button type="button" data-act="idle" class="is-active">待机</button>
+      <button type="button" data-act="wave">挥手</button>
+      <button type="button" data-act="nod">点头</button>
+      <button type="button" data-act="curious">好奇</button>
+      <button type="button" data-act="cheer">欢呼</button>
+      <button type="button" data-act="sleepy">犯困</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pet-shell {
+    margin-top: 2.5rem;
+  }
+  .pet-card {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 10px 30px -18px rgba(45, 42, 38, 0.35);
+  }
+  .pet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1rem;
+  }
+  .pet-badge {
+    display: inline-block;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-teal) 22%, transparent);
+    padding: 0.15rem 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--color-teal) 55%, var(--color-ink));
+  }
+  .pet-title {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .pet-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  }
+  .pet-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+  .pet-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-coral);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-coral) 20%, transparent);
+  }
+
+  .pet-stage {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 15%, #4b5563 0%, #2f3742 45%, #20262e 100%);
+  }
+  .pet-floor {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 96px;
+    background-color: #3b424c;
+    background-image:
+      linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%);
+    mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  }
+  .pet-sprite {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 320px;
+    height: 320px;
+    max-width: 82%;
+    transform: translateX(-50%);
+    object-fit: contain;
+    image-rendering: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
+  }
+  .pet-bubble {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 22px;
+    max-width: min(78%, 340px);
+    transform: translate(-50%, 8px);
+    border-radius: 0.9rem;
+    background: #fff;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .pet-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: #fff;
+  }
+  .pet-bubble.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .pet-hint {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.72rem;
+    color: var(--color-ink);
+    transition: opacity 0.3s ease;
+  }
+  .pet-hint.is-hidden {
+    opacity: 0;
+  }
+
+  .pet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1.1rem 1.5rem 1.35rem;
+  }
+  .pet-actions button {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    border-radius: 999px;
+    background: var(--color-cream);
+    padding: 0.4rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .pet-actions button:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-coral);
+  }
+  .pet-actions button.is-active {
+    border-color: var(--color-coral);
+    background: var(--color-coral);
+    color: #fff;
+  }
+  .pet-actions button:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .pet-stage {
+      height: 290px;
+    }
+    .pet-sprite {
+      width: 260px;
+      height: 260px;
+    }
+  }
+</style>
+
+<script>
+  (function initPet() {
+  const shell = document.querySelector('.pet-shell[data-pet-base]');
+  if (!shell) return;
+
+  const base = (shell.dataset.petBase || '/').replace(/\/?$/, '/');
+  const sprite = shell.querySelector('[data-sprite]');
+  const bubble = shell.querySelector('[data-bubble]');
+  const hint = shell.querySelector('[data-hint]');
+  const buttons = Array.from(shell.querySelectorAll('[data-act]'));
+
+  const ACTIONS = {
+    idle:    { frames: 26, fps: 12, loop: true,  lines: ['（东张西望）', '今天也在认真工作吗？', '我就在这儿陪你。'] },
+    wave:    { frames: 30, fps: 12, loop: false, lines: ['嗨！很高兴见到你～', '打招呼这种事，我很在行。'] },
+    nod:     { frames: 22, fps: 12, loop: false, lines: ['嗯嗯，我懂的。', '收到！'] },
+    curious: { frames: 24, fps: 12, loop: false, lines: ['你在看什么呀？', '这个有意思，让我瞧瞧。'] },
+    cheer:   { frames: 22, fps: 12, loop: false, lines: ['加油！你可以的！', '太棒啦！'] },
+    sleepy:  { frames: 26, fps: 12, loop: false, lines: ['有点困了……zzz', '再眯一小会儿……'] },
+  };
+  const PICK = ['wave', 'nod', 'curious', 'cheer', 'sleepy'];
+
+  const cache = new Map();
+  function framesFor(act) {
+    if (cache.has(act)) return cache.get(act);
+    const list = [];
+    for (let i = 0; i < ACTIONS[act].frames; i++) {
+      const img = new Image();
+      img.src = base + 'pet/' + act + '/' + String(i).padStart(3, '0') + '.webp';
+      list.push(img);
+    }
+    cache.set(act, list);
+    return list;
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let timer = null;
+  let bubbleTimer = null;
+  let current = null;
+
+  function say(text) {
+    bubble.textContent = text;
+    bubble.classList.add('is-visible');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove('is-visible'), 2600);
+  }
+
+  function randomLine(act) {
+    const lines = ACTIONS[act].lines;
+    return lines[Math.floor(Math.random() * lines.length)];
+  }
+
+  function markActive(act) {
+    buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.act === act));
+  }
+
+  function play(act, showLine = true) {
+    if (!ACTIONS[act]) return;
+    clearTimeout(timer);
+    current = act;
+    markActive(act);
+    if (showLine) say(randomLine(act));
+
+    const cfg = ACTIONS[act];
+    const frames = framesFor(act);
+    if (frames.length) sprite.src = frames[0].src;
+    if (reduceMotion) return; // 仅显示静帧，不启动序列播放
+
+    let i = 1;
+    const tick = () => {
+      if (current !== act) return;
+      if (i >= frames.length) {
+        if (cfg.loop) {
+          i = 0;
+        } else {
+          timer = setTimeout(() => play('idle', false), 500);
+          return;
+        }
+      }
+      sprite.src = frames[i].src;
+      i++;
+      timer = setTimeout(tick, 1000 / cfg.fps);
+    };
+    timer = setTimeout(tick, 1000 / cfg.fps);
+  }
+
+  buttons.forEach((b) => {
+    b.addEventListener('click', () => {
+      hint.classList.add('is-hidden');
+      play(b.dataset.act);
+    });
+  });
+
+  sprite.addEventListener('click', () => {
+    hint.classList.add('is-hidden');
+    const act = PICK[Math.floor(Math.random() * PICK.length)];
+    play(act);
+  });
+
+  // 首屏进入视口时才启动，避免页面加载即下载全部帧
+  const start = () => {
+    framesFor('idle');
+    play('idle', false);
+    setTimeout(() => say(randomLine('idle')), 900);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(shell);
+  } else {
+    start();
+  }
+  })();
+</script>
