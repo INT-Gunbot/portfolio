@@ -32,6 +32,7 @@ const categoryLabel: Record<string, string> = {
   <section class="relative overflow-hidden">
     <FloatingShapes />
     <article class="relative mx-auto max-w-2xl px-6 py-16">
+      {project.id === 'code-ex-pal' && <PetWidget />}
       {cover && (
         <Image src={cover} alt={`${title} 封面`} class="mb-6 w-full rounded-2xl object-cover" loading="lazy" />
       )}
@@ -70,7 +71,6 @@ const categoryLabel: Record<string, string> = {
       <div class="mt-8 space-y-4 text-ink/80">
         <Content />
       </div>
-      {project.id === 'code-ex-pal' && <PetWidget />}
     </article>
   </section>
 </BaseLayout>
